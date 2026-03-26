@@ -1,11 +1,20 @@
 "use client"
-
-import { MessageCircle, Mic2Icon, PersonStanding, Search } from 'lucide-react'
-import React from 'react'
+import { AuthContext } from '@/context/AuthContext'
+import { MessageCircle, Bell , PersonStanding, Search } from 'lucide-react'
+ import React, { useContext } from 'react'
+import { useAuth } from '@/context/AuthContext'
 
  const Navbar = () => {
+       const {user, role, isAdmin, logout} = useAuth()
+       console.log("useeeer------", user);
+       console.log("role---------", role);
+       console.log("isAdmin------", isAdmin);
+       
+       
+       
+
   return (
-    <div className='flex items-center     justify-between p-4 ' >
+    <div className='flex items-center  bg-blue-200/15 shadow-xl backdrop-blur-md -z-50   justify-between p-4 ' >
 
 {/* Search bar */}
 <div className='hidden md:flex gap-3 items-center text-xs rounded-full ring-[1.5px] bg-white ring-gray-300 px-2 py-1' >
@@ -16,9 +25,10 @@ import React from 'react'
 {/* icons and users */}
 <div className=' flex w-full justify-end  ' >
 <div className='flex gap-6 items-center   ' >
+    
     <div className='flex gap-4 ' > 
        <span>  <MessageCircle size={20} /> </span>
-       <span> <Mic2Icon size={20} />
+       <span> <Bell size={20} />
             <div className='relative -top-8 -right-3   w-5 h-5  justify-center bg-purple-500 text-center text-white rounded-full text-xs ' >3</div>
         </span> 
      </div>

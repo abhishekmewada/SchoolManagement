@@ -68,8 +68,8 @@ export const announcements = [
  const Announcements = () => {
   return (
     <div className='bg-white p-3 rounded-md'  >
-       <div className='flex sticky mt-6 bg-blue-200 shadow-2xl rounded-md  my-4 px-4  z-90 top-0 items-center justify-between' >
-<h1 className='text-xl flex gap-3 font-semibold my-4' >Announcements  <span className='flex items-center' ><MoveDownIcon size={15} /> </span> </h1>
+       <div className='flex backdrop-blur-md sticky mt-6 bg-blue-200/15 shadow-2xl rounded-md  my-4 px-4  z-90 top-1 items-center justify-between' >
+<h1 className='font-bold  text-[16px] lg:text-[12px] flex gap-6 py-4' >Announcements  <span className='flex items-center' ><MoveDownIcon size={15} /> </span> </h1>
  <MoreHorizontal/>
 </div> 
 

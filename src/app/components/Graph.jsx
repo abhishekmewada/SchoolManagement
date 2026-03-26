@@ -5,7 +5,7 @@ import FinanceChart from '@/app/components/FinanceChart';
  
  const Graph = () => {
   return (
-    <div className='flex flex-col mt-3 gap-4  w-full  ' >
+    <div className='flex flex-col mt-3 gap-4 overflow-y-scroll w-full  ' >
 
 {/* student details and attendence graph */}
 <div className='flex flex-col  gap-3  lg:flex-row h-full w-full' >

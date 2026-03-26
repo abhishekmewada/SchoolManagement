@@ -68,14 +68,15 @@ import React from 'react'
 
  const FinanceChart = () => {
   return (
-    <div className='h-full w-full flex flex-col bg-white rounded-lg gap-8 p-4 ' >
+    <div className='h-full w-full flex flex-col bg-white rounded-lg gap-6 p-2 ' >
 
         <div className='flex   justify-between text-center  ' >
    <p className='font-bold  text-[16px] lg:text-[12px] ' >Finance</p>
    <p> <MoreHorizontal/> </p>
     </div>
-
-    <div>
+     
+     <div className=''  >
+    <div className=' ' >
 
         <LineChart
       style={{ width: '100%', maxWidth: '700px', height: '100%', maxHeight: '70vh', aspectRatio: 1.618 }}
@@ -101,7 +102,7 @@ import React from 'react'
     </LineChart>
 
     </div>
-
+    </div>
     </div>
   )
 }

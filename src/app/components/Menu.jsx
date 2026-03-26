@@ -1,64 +1,90 @@
-import {   BookAIcon, BookOpenCheck, ExpandIcon, Home, Info, LucideSunSnow, Phone, ShoppingCart, User, } from "lucide-react";
+import {   AmpersandIcon, Bell, Book, BookCopyIcon,Calendar, ClipboardList, GraduationCap, Home, Info, LogOut, MessageCircle, Phone, Settings, ShoppingCart, User, UserCog, Users, } from "lucide-react";
 import Link from "next/link";
 
  const menuItems = [
     {
         title: "MENU",
         items: [  
-  {
+          {
     icon:   <Home  size={20} /> ,
     label: "Home",
     href: "/",
+    visible: ["admin", "teacher", "student", "parent"],
   },
   {
-    icon:  <BookAIcon size={20}/> ,
+    icon:   <AmpersandIcon  size={20} /> ,
+    label: "Admin",
+    href: "/admin",
+    visible: ["admin", "teacher", "student", "parent"],
+  },
+  {
+    icon:  <GraduationCap size={20}/> ,
     label: "Teachers",
     href: "/teacher",
+    visible: ["admin"],
   },
   {
-    icon: <ShoppingCart size={20} />,
+    icon: <Users size={20} />,
     label: "Students",
     href: "/student",
+    visible: ["admin", "teacher"],
   },
   {
     icon: <Info size={20} /> ,
     label: "Parents",
     href: "/parent",
+     visible: ["admin", "parent"],
+
   },
   {
-    icon:  <BookOpenCheck size={20}/> ,
+    icon:  <Book size={20}/> ,
     label: "Classes",
     href: "/",
+        visible: ["admin", "teacher"],
+
+ 
   },
   {
-    icon:  <LucideSunSnow size={20} /> ,
+    icon:  <BookCopyIcon size={20} /> ,
     label: "Lessons",
     href: "/",
+        visible: ["admin", "teacher", "student", "parent"],
+
   },
   {
-    icon:  <ExpandIcon size={20} /> ,
+    icon:  <ClipboardList size={20} /> ,
     label: "Exams",
     href: "/",
+        visible: ["admin", "teacher", "student", "parent"],
+
   },
   {
-    icon:  <Phone size={20} /> ,
+    icon:  <Calendar size={20} /> ,
     label: "Attendence",
     href: "/",
+        visible: ["admin", "teacher", "student", "parent"],
+
   },
   {
-    icon:  <Phone size={20} /> ,
+    icon:  <Bell size={20} /> ,
     label: "Events",
     href: "/",
+        visible: ["admin", "teacher", "student", "parent"],
+
   },
   {
-    icon:  <Phone size={20} /> ,
+    icon:  <MessageCircle size={20} /> ,
     label: "Messages",
     href: "/",
+        visible: ["admin", "teacher", "student", "parent"],
+
   },
    {
-    icon:  <Phone size={20} /> ,
+    icon:  <Bell size={20} /> ,
     label: "Announcements",
     href: "/",
+    visible: ["admin", "teacher", "student", "parent"],
+
   },
   ],
     },
@@ -67,35 +93,59 @@ import Link from "next/link";
       title : "OTHER",
       items: [
         {
-    icon:  <Phone size={20} /> ,
+    icon:  <UserCog size={20} /> ,
     label: "Profile",
     href: "/",
+    visible: ["admin", "teacher", "student", "parent"],
+
         },
         {
-    icon:  <Phone size={20} /> ,
+    icon:  <Settings size={20} /> ,
     label: "Settings",
     href: "/",
+        visible: ["admin"],
+
         },
         {
-    icon:  <Phone size={20} /> ,
+    icon:  <LogOut size={20} /> ,
     label: "Logout",
     href: "/",
+        visible: ["admin", "teacher", "student", "parent"],
+
         },
       ]
     }
 ];
 
 
-
 import React from 'react'
 
  const Menu = () => {
+  const userRole = "admin";
+  console.log("Role", userRole);
+
   return (
     <div className="mt-5 mx-3" >
-   <div> 
-        {menuItems.map((i) =>(
+   <div>
+    
+      {menuItems.map(section => (
+        <div key={section.title} className="text-sm font-bold mb-2" >
+          <p> { section.title }</p>
+
+           {section.items?.filter(item => item.visible?.includes(userRole)).map(item => (
+            <Link key={item.label} href={item.href} >
+            <div className="flex items-center gap-2 mb-3" >
+              <div>{item.icon}</div>
+              <p>{item.label}</p>
+            </div>
+            </Link>
+           ))  }
+        </div>
+      ))}
+       
+        {/* {menuItems.map((i) =>(
             <div key={i.title} >
-                <span> {i.title} </span>
+                <span> {i.title} </span> 
                 <div className="mt-3" > 
                 {i.items.map((item) =>(
                     <Link href={item.href} key={item.label} 
@@ -106,7 +156,7 @@ import React from 'react'
                 ))}
                 </div>
             </div>
-        ))}
+        ))} */}
         </div>
 
         

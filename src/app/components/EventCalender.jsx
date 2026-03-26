@@ -84,14 +84,14 @@ const EventCalender = () => {
 
   return (
 
-    <div className='bg-white p-3 rounded-md  gap-8 '  > 
-    <div>
+    <div className='bg-white  p-3 rounded-md  gap-8 '  > 
+    <div className='' >
  <Calendar onChange={onChange} value={value} />
     </div>
             
 
- <div className=' sticky bg-blue-200 shadow-2xl rounded-md my-4 px-4  z-80 top-0  flex items-center justify-between' >
-<h1 className=' flex gap-3 text-xl font-semibold my-4' >Events <span className='flex items-center' > <MoveDown size={15} /> </span> </h1>
+ <div className='backdrop-blur-md sticky bg-blue-200/15 shadow-2xl rounded-md my-4  px-4  z-80 top-1  flex items-center justify-between' >
+<h1 className=' font-bold  text-[16px] lg:text-[12px] flex gap-6 py-4' >Events <span className='flex items-center' > <MoveDown size={15} /> </span> </h1>
  <MoreHorizontal />
 </div>
   <div className='flex flex-col mt-6 gap-6' >

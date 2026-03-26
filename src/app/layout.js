@@ -1,25 +1,19 @@
+  import "./globals.css";
+ import { AuthProvider } from "@/context/AuthContext";
+ import Providers from "./providers";
+ //  problem yha aa rhi he
  
-// import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
- 
-
-// src/app/layout.tsx (top mein)
-// import { gsap } from 'gsap';
-// import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-// if (typeof window !== 'undefined') {
-//   gsap.registerPlugin(ScrollTrigger);
-// }
-
- 
- 
-
-export default function RootLayout({ children }) {
+ export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-       >
-         {children}
+      <body>
+
+        <AuthProvider>
+         <Providers>
+          {children}
+        </Providers>        
+          </AuthProvider>
+
       </body>
     </html>
   );

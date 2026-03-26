@@ -9,16 +9,16 @@ import React from 'react'
 
 const page = () => {
   return (
-    <div className=' h-fit  gap-4 p-4 flex flex-col md:flex-row   ' >
+    <div className=' h-fit  gap-4 p-1 md:p-4 flex flex-col md:flex-row    ' >
   {/* LEFT SIDE  */}
-      <div className=' w-[100%] md:w-[70%]   '>
-  {/* upper side  as USER CARDS  */}
+       <div className=' w-[100%] md:w-[70%] flex flex-col gap-6 '>
+         {/* upper side  as USER CARDS  */}
         <div className=' flex flex-wrap p-1 gap-4 justify-between items-center' >
             <UserCards />
          </div>   
 
   {/* students , attendence and finance  graph */}
-       <div className='flex flex-col mt-3 gap-4  w-full  ' >
+       <div className='flex flex-col  gap-4  w-full  ' >
         {/* student details and attendence graph */}
 <div className='flex flex-col  gap-3  lg:flex-row h-full w-full' >
     <div className='  w-[100%] p-3 lg:w-[30%]  bg-white rounded-lg' >
@@ -28,7 +28,7 @@ const page = () => {
     <div  className=' w-[100%] p-3  lg:w-[70%] bg-white rounded-lg'>
       <AttendenceChart />
     </div>
-
+</div>
 </div>
 
 {/* only finance graph */}
@@ -36,18 +36,17 @@ const page = () => {
     <FinanceChart />
     </div>
         </div>
-      </div> 
-
+    
+ 
   {/* RIGHT SIDE */}
-      <div className='  w-[100%]  md:w-[30%] flex flex-col gap-8  ' >
-        <div className='overflow-y-scroll scrollbar-hide h-[500px] ' >
+      <div className='   w-[100%]  md:w-[30%] flex flex-col gap-5 h-[100%] ' >
+         <div className='overflow-y-scroll scrollbar-hide h-[560px] ' >
            <EventCalender />
         </div>
-        <div className='overflow-y-scroll scrollbar-hide  h-[580px] ' >
+        <div className='overflow-y-scroll scrollbar-hide  h-[560px] ' >
            <Announcements />
          </div>
-          
-       </div>
+        </div>
 
 
     </div>
