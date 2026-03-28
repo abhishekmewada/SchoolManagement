@@ -1,13 +1,15 @@
  "use client";
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
- 
+ import { useRouter } from "next/navigation"; 
 export default function RegisterModal({ close }) {
   
+    const router  = useRouter();
       const [users, setUsers] = useState([]);
       const [ name , setName ] = useState("");
       const [ email, setEmail ] = useState("");
       const [ password, setPassword ] = useState("");
+      const [ error, setError ] = useState("")
       // const [role, setRole ] = useState("");
 
   // GET users
@@ -19,7 +21,9 @@ export default function RegisterModal({ close }) {
 
   // POST user
   const addUser = async () => {
-  await fetch("/api/users", {
+
+    try {
+   const res = await fetch("/api/users", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -28,14 +32,28 @@ export default function RegisterModal({ close }) {
       name: name,
       email: email,
       password: password,
-      role: "student", // ya dynamic kar sakta hai
+      role: "student", // ya dynamic kar sakta hai      
     }),
+
+     
   });
+  if(!res.ok){
+    const data = await res.json();
+    return setError(data.message);
+  }
+      router.push("/admin")
+
 
   fetchUsers();
   setEmail("");
   setPassword("");
   setName("");
+  // setError("")
+      
+    } catch (err) {
+      setError(err.message)
+    }
+  
 };
 
   useEffect(() => {
@@ -57,6 +75,7 @@ export default function RegisterModal({ close }) {
         </button>
 
         <h2 className="text-xl mb-4">Sign-up</h2>
+        <form action="" onSubmit={addUser} >  
 
         <input
           type="text"
@@ -89,15 +108,12 @@ export default function RegisterModal({ close }) {
 </select>
 
         <button 
-        onClick={addUser}
         className="bg-blue-500 text-white w-full py-2 rounded">
           Sign-up
         </button>
-        {/* {users.map((u) => (
-        <p key={u._id}>
-          {u.name} - {u.role}
-        </p>
-      ))} */}
+        { error && <span>{error}</span> }
+        </form>
+         
 
         <br />
         
@@ -105,3 +121,8 @@ export default function RegisterModal({ close }) {
     </div>
   );
 }
+
+
+
+
+ 

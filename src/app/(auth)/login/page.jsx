@@ -4,8 +4,7 @@
  import { useDispatch } from "react-redux";
  import { useState } from "react";
  import { loginSuccess } from "@/store/feature/authSlice";
-  
- 
+
  export default function LoginModal({ close }) {
  const dispatch = useDispatch()
   const router = useRouter();
@@ -21,11 +20,18 @@
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ username: email ,
-                             password: password,}),
+        body: JSON.stringify({ email : email ,
+                             password: password,
+                             role : role,
+                            }),
       });
 
       const data = await res.json();
+
+      if (!email || !password) {
+  alert("Please fill all fields");
+  return;
+}
 
       if (!res.ok) {
         alert(data.message || "Login failed");
@@ -69,17 +75,23 @@
          <h2 className="text-xl mb-4">Login</h2>
 
         <input
+        id="email"
+        name="email"
           type="email"
           placeholder="Email"
           value={email}
           onChange={(e)=> setEmail(e.target.value)}
+          autoComplete="email"
           className="border w-full p-2 mb-3"
         />
 
         <input
+        id="password"
+        name="password"
           type="password"
           placeholder="Password"
           value={password}
+          autoComplete="current-password"
           onChange={(e) => setPassword(e.target.value)}
           className="border w-full p-2 mb-3"
         />
@@ -102,3 +114,13 @@
     </div>
   );
 }
+
+
+
+
+
+
+
+ 
+ 
+ 

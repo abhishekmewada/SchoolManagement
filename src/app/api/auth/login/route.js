@@ -1,24 +1,28 @@
-// import { connectDB } from "@/lib/mongodb";
-import { connectDB } from "@/lib/connectDB";
+ import { connectDB } from "@/lib/connectDB";
 import User from "@/models/User";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { NextResponse } from "next/server";
 
 export async function POST(req) {
   await connectDB();
 
   const { email, password } = await req.json();
 
+  if (!email || !password) {
+    return Response.json({ message: "Missing fields" }, { status: 400 });
+  }
+
   const user = await User.findOne({ email });
 
   if (!user) {
-    return Response.json({ message: "User not found" }, { status: 404 });
+    return NextResponse.json({ message: "User not found" }, { status: 400 });
   }
 
   const isMatch = await bcrypt.compare(password, user.password);
 
   if (!isMatch) {
-    return Response.json({ message: "Wrong password" }, { status: 400 });
+    return NextResponse.json({ message: "Wrong password" }, { status: 400 });
   }
 
   // JWT Token
@@ -27,6 +31,7 @@ export async function POST(req) {
     process.env.JWT_SECRET,
     { expiresIn: "7d" }
   );
-
-  return Response.json({message:"Login success",  token, user });
+  return NextResponse.json({message:"Login success",  token, user });
 }
+
+ 
