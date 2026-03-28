@@ -1,57 +1,49 @@
  "use client";
  import { X } from "lucide-react";
  import { useRouter } from "next/navigation";
- import { useDispatch } from "react-redux";
- import { useState } from "react";
- import { loginSuccess } from "@/store/feature/authSlice";
-
+  import { useState } from "react";
+  import { useAuth } from "@/context/AuthContext";
+import { NextResponse } from "next/server";
+ 
  export default function LoginModal({ close }) {
- const dispatch = useDispatch()
-  const router = useRouter();
+   const router = useRouter();
+  const {login} = useAuth();
+ 
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
 
-    const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  const handleLogin = async () => {
+    if (!form.email || !form.password) {
+  alert("Please fill all fields");
+  return;
+}
     try {
-      const res = await fetch("/api/auth/login", {
+     const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email : email ,
-                             password: password,
-                             role : role,
-                            }),
+        body: JSON.stringify( form ),
+        credentials: "include",
       });
 
       const data = await res.json();
-
-      if (!email || !password) {
-  alert("Please fill all fields");
-  return;
-}
-
+      console.log( "data----------", data);
       if (!res.ok) {
         alert(data.message || "Login failed");
         return;
       }
-
-      //  Redux me store
-      dispatch(
-        loginSuccess({
-          user: data.user,
-          role: data.user.role,
-        })
-      );
-
-      //  (optional) localStorage
-      localStorage.setItem("token", data.token);
-      // localStorage.setItem("role", data.user.role);
-
-      //  redirect
-      router.push("/dashboard");
+      login(data);
+      setForm({
+  email: "",
+  password: "",
+});
+           //  redirect
+      router.push("/admin");
 
     } catch (error) {
       console.log(error);
@@ -63,53 +55,45 @@
       //  onClick={close} 
        >
       
-      <div className="bg-white flex flex-col gap-3 p-6 rounded-xl w-80 relative">
+      <div className="bg-amber-100-300/60 backdrop-blur-xs flex flex-col gap-4 p-6 rounded-xl w-80 relative">
 
         <button
           onClick={close}
           // onClick={(e)=> e.stopPropagation()}
-          className="absolute top-2 right-2"
+          className="absolute top-2 right-2 hover:bg-red-500 hover:text-white "  
         >
           <X size={20}/>
         </button>
-         <h2 className="text-xl mb-4">Login</h2>
-
-        <input
-        id="email"
-        name="email"
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e)=> setEmail(e.target.value)}
-          autoComplete="email"
-          className="border w-full p-2 mb-3"
-        />
-
-        <input
-        id="password"
-        name="password"
-          type="password"
-          placeholder="Password"
-          value={password}
-          autoComplete="current-password"
-          onChange={(e) => setPassword(e.target.value)}
-          className="border w-full p-2 mb-3"
-        />
-
-  <select onChange={(e) => setRole(e.target.value)}>
-  <option value="student">Student</option>
-  <option value="teacher">Teacher</option>
-  <option value="admin">Admin</option>
-</select>
-<br />
-
-
-        <button
-        // onClick={()=> router.push("/src/app/layout.jsx")  }
-        onClick={handleLogin}
-         className="bg-blue-500 text-white w-full py-2 rounded">
-          Login
-        </button>
+         
+         <form onSubmit={handleSubmit} className=" flex flex-col gap-4 " >
+          <div>
+            <input className="input text-white border-b-2 border-black "
+                    name="email"
+                    autoComplete="email"
+                     placeholder="Enter your Email"
+                    onChange={(e) =>
+                      setForm({ ...form, email: e.target.value })
+                    }
+                  />
+          </div>
+       
+      <div>
+        <input  className="input  text-white border-b-2 border-black"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                 placeholder="enter your Password"
+                onChange={(e) =>
+                  setForm({ ...form, password: e.target.value })
+                }
+              />
+      </div>
+       
+      <div className="text-center" >
+              <button   type="submit" className="bg-blue-500/40 px-5 py-2 hover:bg-blue-500 rounded" >Login</button>
+        
+      </div>
+     </form>
        </div>
     </div>
   );

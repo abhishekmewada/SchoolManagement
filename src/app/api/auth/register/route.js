@@ -4,41 +4,36 @@ import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 
 export async function POST(req) {
-  
-     await connectDB();
+  try {
+    await connectDB();
 
-  const { name, email, password, role } = await req.json();
+    const { name, email, password } = await req.json();
 
-  const hashedPassword = await bcrypt.hash(password, 10);
+    if (!name || !email || !password) {
+      return NextResponse.json({ message: "All fields required" }, { status: 400 });
+    }
 
- const existingUser = await User.findOne({email});
- if(existingUser){  
-  return NextResponse.json(
-    { message: "email already registered"},
-    { status: 400 }
-    )
- }
- try {
-  await User.create({
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return NextResponse.json({ message: "User already exists" }, { status: 400 });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const newUser = await User.create({
       name,
       email,
       password: hashedPassword,
     });
-    return NextResponse.json(
-      { message: "User created ✅" },
-      { status: 201 }
-    ); 
-  } catch (error) {
-    console.error(error);
 
-    if (error.code === 11000) {
-      // Duplicate key error
-     return NextResponse.json({ message: "Username or email already exists" },{ status:400 });
-    } else {
-     return NextResponse.json({ message: "Internal server error" },{status:500});
-    }
+    return NextResponse.json(
+      { message: "User registered successfully", user: newUser },
+      { status: 201 }
+    );
+
+  } catch (error) {
+    console.log("REGISTER ERROR:", error);
+    return NextResponse.json({ message: "Server error" }, { status: 500 });
   }
 }
-
-
- 

@@ -142,3 +142,14 @@
     @apply bg-background text-foreground;
   }
 }
+
+.input{
+  /* border: 10px; */
+  padding: 8px;
+  outline: none;
+  
+}
+
+:hover.input{
+  border-bottom-color :white ;
+}

@@ -1,7 +1,6 @@
   import "./globals.css";
  import { AuthProvider } from "@/context/AuthContext";
- import Providers from "./providers";
- //  problem yha aa rhi he
+  //  problem yha aa rhi he
  
  export default function RootLayout({ children }) {
   return (
@@ -9,10 +8,8 @@
       <body>
 
         <AuthProvider>
-         <Providers>
-          {children}
-        </Providers>        
-          </AuthProvider>
+           {children}
+           </AuthProvider>
 
       </body>
     </html>

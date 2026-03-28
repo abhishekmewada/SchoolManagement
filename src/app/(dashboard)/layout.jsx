@@ -2,11 +2,11 @@
  import Link from "next/link";
 import Menu from "../components/Menu";
  import Navbar from "../components/Navbar";
- import { useSelector } from "react-redux";
+//  import { useSelector } from "react-redux";
 
   export default function DashboardLayout({ children }) {
 
-    const {role} = useSelector((state) => state.auth)
+    // const {role} = useSelector((state) => state.auth)
 
     const menu = {
     admin: ["Dashboard", "Students", "Teachers"],
@@ -27,11 +27,11 @@ import Menu from "../components/Menu";
        </Link>
 
        <Menu  />  
-        <aside className="w-60 bg-gray-800 text-white">
+        {/* <aside className="w-60 bg-gray-800 text-white">
         {menu[role]?.map((item, i) => (
           <p key={i}>{item}</p>
         ))}
-      </aside>
+      </aside> */}
 
 
         </div>

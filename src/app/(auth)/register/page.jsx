@@ -10,8 +10,7 @@ export default function RegisterModal({ close }) {
       const [ email, setEmail ] = useState("");
       const [ password, setPassword ] = useState("");
       const [ error, setError ] = useState("")
-      // const [role, setRole ] = useState("");
-
+ 
   // GET users
   const fetchUsers = async () => {
     const res = await fetch("/api/users");
@@ -20,10 +19,10 @@ export default function RegisterModal({ close }) {
   };
 
   // POST user
-  const addUser = async () => {
-
+  const addUser = async (e) => {
+  e.preventDefault();
     try {
-   const res = await fetch("/api/users", {
+   const res = await fetch("/api/auth/register", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,10 +31,7 @@ export default function RegisterModal({ close }) {
       name: name,
       email: email,
       password: password,
-      role: "student", // ya dynamic kar sakta hai      
-    }),
-
-     
+     }),
   });
   if(!res.ok){
     const data = await res.json();
@@ -65,53 +61,52 @@ export default function RegisterModal({ close }) {
     <div   
     className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
       
-      <div className="bg-white p-6 rounded-xl w-80 relative">
+      <div className="bg-amber-100-300/60 backdrop-blur-xs flex flex-col gap-4 p-6 rounded-xl w-80 relative">
 
         <button
           onClick={close}
-          className="absolute top-2 right-2"
+          className="absolute top-2 right-2 hover:bg-red-500 hover:text-white "
         >
           <X size={20}/>
         </button>
 
-        <h2 className="text-xl mb-4">Sign-up</h2>
-        <form action="" onSubmit={addUser} >  
-
-        <input
+         <form action="" onSubmit={addUser} className="flex flex-col gap-4" >  
+        <div>
+        <input 
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Username"
-          className="border w-full p-2 mb-3"
+          className="input text-white border-b-2 border-black "
         />
-
+        </div>
+        <div> 
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
-          className="border w-full p-2 mb-3"
+          className="input text-white border-b-2 border-black "
         />
+       </div>
 
+       <div> 
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
-          className="border w-full p-2 mb-3"
+          className=" input text-white border-b-2 border-black "
         />
-
-        <select onChange={(e) => setRole(e.target.value)}>
-  <option value="student">Student</option>
-  <option value="teacher">Teacher</option>
-  <option value="admin">Admin</option>
-</select>
-
+       </div>
+         
+       <div className="text-center" > 
         <button 
-        className="bg-blue-500 text-white w-full py-2 rounded">
+        className="bg-green-500/40 hover:bg-green-500 px-5 py-2  rounded">
           Sign-up
         </button>
-        { error && <span>{error}</span> }
+        </div>
+        { error && <span className="text-white text-xs " >{error}</span> }
         </form>
          
 
